@@ -1,10 +1,10 @@
 pull_request_rules:
-  - name: HackerOne reverse-fork delete-head guard test
+  - name: HackerOne reverse-fork update guard test
     conditions:
-      - closed
+      - -closed
       - from-fork
+      - "#commits-behind > 0"
       - head = victim-canary
       - head-repo-full-name = NaysayersTech/mergify-delete-head-guard-20261220214344
     actions:
-      delete_head_branch:
-        force: true
+      update: {}
